@@ -1,0 +1,21 @@
+authors:
+  - author: "Jan Linxweiler"
+    firstName: Jan
+    lastName: Linxweiler
+    initials: JL
+    affiliations:
+      - name: Technische Universität Braunschweig, Germany
+        ror: https://ror.org/010nsgg66
+      - name: de-RSE e.V.---Society for Research Software in Germany
+        ror: https://ror.org/007qpef44
+    orcid: 0000-0002-2755-5087
+    email: j.linxweiler@tu-braunschweig.de
+    tier: 1
+    
+  - author: "Jane Doe"
+    firstName: Jane
+    lastName: Doe
+    initials: JD
+    affiliations:
+      - name: de-RSE e.V.---Society for Research Software in Germany
+        ror: https://ror.org/007qpef44

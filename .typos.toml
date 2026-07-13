@@ -1,0 +1,7 @@
+[default]
+locale = "en-gb"
+
+extend-ignore-re = [
+  '\\end\{itemize\}',
+  '\\begin\{itemize\}',
+]

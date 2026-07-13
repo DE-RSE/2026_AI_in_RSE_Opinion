@@ -1,0 +1,76 @@
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman,british]{babel}
+\usepackage{authblk}
+\usepackage{csquotes}
+\usepackage[alldates=iso,seconds=true,sorting=none]{biblatex}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+
+\DeclareUnicodeCharacter{200B}{{\hskip 0pt}}
+
+\usepackage{libertine}
+\usepackage{orcidlink}
+\usepackage{rorlink}
+\renewcommand\Affilfont{\small}
+
+\usepackage{hyperref}
+\urlstyle{same}
+\usepackage{xspace}
+\usepackage{caption,tikzpagenodes,ifthen}
+
+\usepackage{mdframed}
+
+\newcommand*{\eg}{e.\,g.,\xspace}
+\newcommand*{\ie}{i.\,e.,\xspace}
+
+\hypersetup{%
+  %pdftitle={},
+  %pdfkeywords={},
+  colorlinks=true,
+  linkcolor={darkgray},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+}
+
+\addbibresource{bibliography.bib}
+\setcounter{biburllcpenalty}{100}
+
+\title{AI in Research Software Engineering: An Opinion}
+
+\input{contributors.tex}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\abstract{%
+The abstract goes here.
+}
+
+\section{Introduction}
+The Introduction goes here.
+
+\section{Motivation}
+\label{sec:motivation}
+% \begin{quotation}
+%       \noindent \textit{Better Software, Better Research}\\(Mission statement of the UK Software Sustainability Institute)
+% \end{quotation}
+
+
+\section{Vision}%
+\label{sec:vision}
+
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+The conclusions go here.
+
+\printbibliography[heading=bibintoc]
+
+\end{document}
