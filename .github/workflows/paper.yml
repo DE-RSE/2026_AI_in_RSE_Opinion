@@ -62,6 +62,22 @@ jobs:
           path: github_artifacts
       - name: move
         run: mkdir -p github_deploy && mv github_artifacts/*/* github_deploy
+      - name: Create index.html redirect to paper.pdf
+        run: |
+          cat > github_deploy/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta http-equiv="refresh" content="0; url=paper.pdf">
+            <title>AI in Research Software Engineering: An Opinion</title>
+            <link rel="canonical" href="paper.pdf">
+          </head>
+          <body>
+            <p>Redirecting to <a href="paper.pdf">paper.pdf</a>&hellip;</p>
+          </body>
+          </html>
+          EOF
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
