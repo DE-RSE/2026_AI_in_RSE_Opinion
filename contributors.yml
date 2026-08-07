@@ -11,6 +11,17 @@ authors:
     orcid: 0000-0002-2755-5087
     email: j.linxweiler@tu-braunschweig.de
     tier: 1
+
+  - author: "Florian Mannseicher"
+    firstName: Florian
+    lastName: Mannseicher
+    initials: FM
+    affiliations:
+      - name: de-RSE e.V.---Society for Research Software in Germany
+        ror: https://ror.org/007qpef44
+    orcid: 0000-0002-0563-1763
+    email: florian.mannseicher@de-rse.org
+    tier: 1
     
   - author: "Jane Doe"
     firstName: Jane
