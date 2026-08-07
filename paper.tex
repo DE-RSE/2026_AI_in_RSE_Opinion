@@ -39,6 +39,8 @@
 \setcounter{biburllcpenalty}{100}
 
 \title{AI in Research Software Engineering: An Opinion}
+% Alternative title (FM)
+%\title{Navigating the Impact of Large Language Models on Research Software Engineering}
 
 \input{contributors.tex}
 
@@ -53,7 +55,23 @@ The abstract goes here.
 }
 
 \section{Introduction}
-The Introduction goes here.
+\label{sec:intro}
+% on the AI and specifically LLMs in research and research software development/engineering
+Artificial intelligence (AI) methods, particularly large language models (LLMs), have created a new paradigm in digital research practice in recent years.
+In addition to the areas of search (REF), processing (REF) and analysis (REF) of research information, as well as data management and publication practices, research software development has been particularly affected.
+AI is actively being used to design (REF), develop (REF), document (REF), test (REF), bug fix (REF), maintain (REF), review (REF), and manage (REF) research software, as well as train and educate developers (REF), help with licencing (REF), and translation of one programming language into another (REF).
+It has also been used to stress test (REF), de-stabilise (REF) or even attack (REF) software in research organisations and institutions.
+We want to be clear: this opinion paper does not focus on using machine learning, neural networks, or other foundational AI methods directly for research purposes, as those applications are highly specialised and domain-specific, generating their own distinct sets of benefits and risks.
+Instead, this paper focuses on the usage of LLMs to support digital research practice, with a specific view on research software development and engineering.
+
+% on the state of the discussion, not giving a full overview
+Already since the ``AI boom'' started in 2023, there has been an ongoing discussion on the benefits and risks of using LLMs in academic settings.
+Generally, we have little doubt that LLM usage will play a prevalent role in academia in the coming years, whether technological progress keeps accelerating or stalls (REF).
+Optimistic voices highlight the benefit of more efficient software development (REF), the liberation of developers from tedious, repetitive tasks (REF), and the capacity to tackle more ambitious software-related research challenges (REF).
+As software development is a prime area of application for LLMs due to the formal nature of programming languages (REF), some argue that research software development might not be done by humans in the near future (REF).
+More cautious voices emphasise the necessity to review AI-generated code before integrating it into larger systems (REF), and note that designing software architecture for highly specific domain use cases cannot be outsourced to LLMs, given the deep contextual insight required (REF).
+Critical participants warn that job displacement or shrinking career pathways due to AI reliance could hinder human and economic progress (REF), and may even lead to the failure of software foundational to specific disciplines or research in general (REF).
+While we cannot foresee the technological progress, nor even give a full overview of all discussion points given by various stakeholders in very different formats (research or discussion papers, blog posts, social media, podcasts etc.), our goal is to provide a nuanced perspective on the use of LLMs in research software development and engineering.
 
 \section{Motivation}
 \label{sec:motivation}
@@ -61,16 +79,154 @@ The Introduction goes here.
 %       \noindent \textit{Better Software, Better Research}\\(Mission statement of the UK Software Sustainability Institute)
 % \end{quotation}
 
+% why now, WHY NOW? is there anything that NOW needs an opinion; intended audience (RSEs, researchers, institutions, policymakers? All?)
+There is some urgency into taking forward the discussion: the accelerating integration of LLMs into daily research workflows, which is currently outpacing institutional guidelines, academic training, and funding policies.
+As universities, research centres, and funding bodies grapple with how to regulate, support, or restrict AI-assisted development, a coherent consensus remains elusive.
+Consequently, this position paper is directed not only at research software engineers and domain researchers who code, but also at institutional leaders and policymakers who must navigate the tension between rapid technological adoption and the preservation of research integrity.
+Without timely, structured reflection, ad-hoc practices risk entrenching reproducibility gaps, legal ambiguities, and skill erosion before community practices or even standards can be established.
+The window to shape integration proactively, rather than reactively, is narrowing.
 
+% why we have stakes and knowledge in this topic; Background on activities: AK AI4RSE, deRSE26-Discussions, AI-Workshop Göttingen...
+Our perspective is grounded in sustained community engagement and practical experience:
+Through initiatives such as the AK AI4RSE working group, the deRSE26 thematic discussions, and the AI-Workshop in Göttingen, we have facilitated cross-disciplinary dialogues that reveal both the transformative potential and the structural vulnerabilities of LLM integration.
+These activities have consistently highlighted a shared concern: while LLMs can accelerate routine implementation tasks, they simultaneously challenge foundational aspects of software craftsmanship, accountability, and open science.
+Our collective background in research software engineering, academic infrastructure, and community governance positions us to synthesise these diverse stakeholder viewpoints into a coherent, actionable framework that reflects real-world development constraints and institutional realities.
+
+% carve out the goal (s. above for the goal statement) a little more; what exactly do we want to communicate (structure here needs to have the same structure as sections below)
+The primary goal of this paper is to provide a nuanced community perspective on the use of LLMs in research software development and engineering to move the discussion forward in our field of expertise.
+We examine how programming practices and abstraction layers are being redefined, how tasks and skills are redistributing across development teams, and how software artifacts and community ecosystems may evolve.
+We further address the implications for research integrity, process transparency, and ethical and legal accountability, before concluding with concrete recommendations for institutions, educators, and the broader research community.
+By aligning our analysis with these dimensions, we aim to equip stakeholders with the conceptual tools needed to govern AI integration deliberately, ensuring that technological acceleration serves the enduring goals of reproducibility and open collaboration in digital research, as well as software excellence and sustainability.
+
+% FM: Do we need a vision?
 \section{Vision}%
 \label{sec:vision}
 
+\section{Transformation of Programming Practices \& Abstraction}
+\label{sec:practices}
+% switch to automated testing, less human readability
+We argue that programming languages and development frameworks will increasingly prioritise AI-writability and automated testability over human readability.
+As LLMs optimise for execution correctness and verification speed, the cognitive constraints that historically shaped language design become less central to engineering decisions.
+This shift is already evident in the growing preference for declarative specifications and type-heavy ecosystems that provide clear boundaries for model inference.
 
-\section{Conclusions}
-\label{sec:conclusions}
+% another layer of abstraction
+Additionally, the compression of abstraction layers between human intent and machine execution will reduce reliance on traditional, monolithic software suites.
+When AI can generate, execute, and discard task-specific code on demand, the incentive to maintain large, general-purpose frameworks diminishes.
+Researchers may thus increasingly rely on ephemeral scripts tailored to narrow data transformations or analysis steps, caching only when performance bottlenecks emerge.
 
-The conclusions go here.
+% choice of a specific language more critical (not less as stated in intro)
+Conversely, we argue that language choice will become \textit{more critical}, as well-structured ecosystems provide the scaffolding AI models need to generate reliable code.
+Languages with strong typing, comprehensive standard libraries, and mature tooling enable models to produce more predictable outputs, effectively making the language itself a quality filter.
+This notion suggests that future language design will balance machine optimisation with human oversight capabilities.
+
+\section{Task \& Skill Shifts in RSE}
+\label{sec:skills}
+% shift towards specification and architectural design
+In our opinion, the core responsibilities of research software engineers will shift from implementation towards specification, architectural design, and quality assurance.
+As LLMs assume routine coding tasks, human expertise must focus on problem framing, system structuring, and validation strategies.
+Senior developers will thus be increasingly transitioning into roles that emphasize prompt engineering, test architecture, and AI output review rather than line-by-line implementation.
+
+% risk of skill erosion
+However, this redistribution of labour carries the risk of skill erosion if foundational programming competencies are not actively preserved.
+Over-reliance on AI for syntax, debugging, and algorithm selection may degrade deep technical understanding, particularly among early-career researchers.
+Without deliberate training in low-level concepts and system internals, future engineers may struggle to diagnose failures in AI-generated pipelines or adapt to novel computational constraints.
+
+% testing and verification as core competencies
+Testing and verification will consequently emerge as central competencies in the RSE skill set.
+Automated testing enables rapid AI iteration, but human-defined acceptance criteria, edge-case coverage, and regression analysis remain indispensable for scientific correctness.
+Institutions that invest in continuous integration literacy, formal verification basics, and AI-auditing practices will better position their teams to maintain software reliability amid accelerated development cycles.
+
+\section{Impact on Software Artifacts \& Community Ecosystems}
+\label{sec:artifacts}
+% quality erosion if software not treated as valuable output
+Software artifacts will very like proliferate, but long-term maintainability and documentation standards may deteriorate without intentional safeguards.
+Lowered barriers to code generation encourage disposable, narrowly scoped scripts that bypass traditional version control, README conventions, and test infrastructure.
+When software is treated as a transient output rather than a shared resource, the cumulative knowledge embedded in well-maintained repositories risks fragmentation or even collapse.
+
+% changes in feedback and engagement from community
+Additionally, traditional community feedback mechanisms, including issue tracking, pull requests, and software citation, may weaken as regeneration replaces maintenance.
+Users encountering bugs or limitations may adjust prompts or regenerate code rather than contribute fixes or report issues upstream.
+This behaviour could reduce collaborative improvement cycles and diminish the visibility of sustained engineering effort, potentially undermining open science incentives.
+
+% decline in RSE jobs
+Even more, the perceived value of research software may consequently decline, threatening the sustainability of dedicated RSE positions.
+When AI appears to commoditize code generation, institutions may undervalue the craftsmanship, domain integration, and long-term stewardship that professional RSEs provide.
+Recognising software as an essential research output thus also requires explicit metrics for maintenance, reproducibility, and community impact that transcend mere generation speed.
+
+\section{Research Integrity, Process \& Accountability}
+\label{sec:integrity}
+% maintain integrity as core value
+AI-assisted development cannot absolve researchers of responsibility for transparency, traceability, and verifiability.
+Research integrity frameworks mandate that methodological choices and computational workflows be documented sufficiently for independent replication, yet LLMs introduce opacity into the generation process.
+Prompt logging, specification versioning, and electronic lab notebook integration must therefore become standard practices to preserve audit trails.
+
+% argue for the "human in the loop"
+To tackle this, specification and testing documentation will serve as the primary anchors for accountability in AI-augmented workflows.
+Human-defined boundaries, acceptance criteria, and explicit statements of unwanted behaviour provide the only reliable reference points for validating model outputs.
+Without rigorous documentation of what software should and should not do, reproducibility collapses into heuristic trust in black-box generation.
+
+% FM: this paragraph is of-topic, imho. can go?
+Finally, the research process itself will potentially be reshaped, demanding updated integrity standards that address AI's influence on experimental design and data interpretation.
+Generative models do not merely assist coding, they also shape hypothesis formulation, pipeline architecture, and result validation.
+Institutions thus will be forced to develop clear disclosure requirements, human oversight checkpoints, and ethical review protocols that align AI usage with established principles of scientific conduct.
+
+\section{Ethical, Legal \& Societal Considerations}
+\label{sec:ethics}
+% copyright questions/issues, licencing
+We argue that copyright and licencing frameworks will remain ill-equipped to address the provenance and ownership of AI-generated code as legal ambiguity stems from authorship attribution, derivative work classification, and the permissibility of training on publicly available research software.
+Thus, researchers face practical challenges in licensing repositories that blend human-authored and model-generated components without clear demarcation or consent mechanisms.
+
+% threat to sovereignty and academic freedom
+Additionally, reliance on proprietary LLMs might threaten digital sovereignty and academic freedom by concentrating computational power in commercial or powerful entities, as model ownership, data extraction practices, and usage tracking create dependencies that may conflict with institutional values and open science mandates.
+When research workflows are mediated by external platforms, academic autonomy risks erosion through vendor lock-in, attention-driven design and untransparent data utilisation.
+
+% environmental impact of LLMs
+Not least, environmental impact and bias propagation will further complicate responsible AI deployment in research contexts.
+Large models consume substantial energy and water resources, often clashing with institutional green computing policies, while training data biases may silently influence algorithmic choices and analysis pipelines.
+To counteract, sustainable RSE practices require efficiency audits, bias mitigation strategies, and transparent reporting of computational footprints alongside scientific outputs.
+
+\section{Recommendations \& Future Research Directions}
+\label{sec:recommendations}
+% act now! institutions, not just individuals must act now!
+In our opinion, the time to act is not.
+Institutions must establish context- and domain-aware guidelines for AI-assisted RSE that balance innovation with reproducibility and accountability.
+Standardised practices for prompt documentation, AI disclosure, and human review checkpoints will help prevent fragmentation and ensure alignment with research integrity standards.
+As an example, development workflows should mandate explicit specification versioning and automated testing integration to maintain traceability across AI-generated artifacts.
+
+% changes in edutrain needed
+Secondly, education and training programmes must evolve to emphasise specification, architecture, and verification over syntax memorisation.
+Future RSE curricula should thus prioritise design patterns, system structuring, test-driven development, and AI literacy to equip researchers with meta-skills for directing and auditing model outputs.
+Other possibilities are mentorship programmes and open educational resources to prevent skill erosion and foster responsible AI integration.
+
+% more research needed (as always)
+Finally, more empirical research is needed to evaluate the long-term impact of LLMs on software ecosystems, researcher autonomy, and scientific quality.
+Longitudinal studies comparing AI-augmented versus traditional development workflows, alongside analyses of citation decay, bias propagation, and maintenance sustainability, will inform evidence-based policy.
+
+\section{Conclusion}
+\label{sec:conclusion}
+% human focus, not forget humans, focus on RSE role
+Large language models will fundamentally reshape research software engineering, but human expertise remains indispensable for specification, validation, and ethical oversight.
+AI might excel at execution and pattern replication, yet research software demands problem framing, architectural coherence, and accountability that only human judgment can provide.
+The evolving RSE role, especially in Germany where the role is still not widely adapted, resembles that of a conductor: orchestrating AI capabilities while ensuring alignment with research goals, integrity standards, and community values.
+
+% make "hope", concrete suggestions and steps what to to, how to tackle
+Navigating this transition requires proactive institutional, educational, and community strategies that prioritise sustainability and robustness over speed.
+Passive adoption risks skill erosion, legal ambiguity, and ecosystem fragmentation, whereas deliberate governance can harness AI to amplify rather than replace human ingenuity.
+By embedding transparency, testing, and open collaboration into AI-augmented workflows, the research community can preserve the craftsmanship and reproducibility that underpin scientific progress.
+
+% path forward, next steps, view into future
+The path forward is not predetermined, but shaped by the choices we make today.
+Embracing LLMs as collaborative tools while safeguarding research integrity, digital sovereignty, and long-term maintainability will determine whether AI becomes a catalyst for open, rigorous science or a source of opaque dependency.
+The RSE community is uniquely positioned to lead this balance, ensuring that technological acceleration serves the enduring goals of discovery, transparency, and shared knowledge.
 
 \printbibliography[heading=bibintoc]
+
+\vspace*{5pt}
+\hrulefill
+
+{\large Statement regarding the use of AI tools}\\
+AI tools were used to review sections of this text that had already been written, optimising the spelling, grammar, and style (DeepL).
+Additionally, Qwen 3.6 27B was employed to assist with concept and dimension testing, as well as the initial drafting.
+We have carefully checked the accuracy, validity, and appropriateness of all outputs.
 
 \end{document}
