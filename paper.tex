@@ -66,6 +66,46 @@ The Introduction goes here.
 \label{sec:vision}
 
 
+\section{Autonomous Coding Agents, Automated Verification, and Reproducibility Governance}
+\label{sec:agents-verification}
+
+\subsection{From Interactive Assistance to Autonomous Coding Agents}
+\label{subsec:coding-agents}
+Recent advances in large language models have accelerated a transition from interactive, single-turn code completion towards autonomous coding agents that plan edits across multiple files, invoke command-line tools, execute test suites, and iterate on compiler or runtime diagnostics \cite{Jimenez2024,Yang2024}.
+Unlike conventional auto-completion tools, these agentic systems operate directly on the repository state through structured agent-computer interfaces, enabling end-to-end issue resolution, dependency migration, and refactoring workflows with minimal step-by-step human intervention \cite{Yang2024}.
+In research software engineering (RSE), this capability holds genuine promise for alleviating chronic maintenance bottlenecks (\eg modernising legacy build scripts, porting interfaces across library versions, and scaffolding continuous integration pipelines) that frequently remain under-resourced in academic projects \cite{Anzt2021}.
+However, empirical benchmarks such as SWE-bench \cite{Jimenez2024} primarily reflect well-tested general-purpose libraries rather than domain-specific research software.
+Scientific codebases routinely encode tacit physical or statistical assumptions, rely on specialised high-performance computing or accelerator stacks, and suffer from sparse specifications and incomplete test coverage \cite{Wilson2014c,Anzt2021}.
+When an autonomous agent modifies multiple modules under such conditions, the scope of plausible yet scientifically erroneous changes expands markedly compared with isolated snippet generation.
+We therefore argue that the RSE community must treat autonomous coding agents not merely as faster editors, but as untrusted automated contributors whose outputs require explicit engineering boundaries and verifiable acceptance criteria.
+
+\subsection{Automated Verification Beyond Unit-Test Plausibility}
+\label{subsec:automated-verification}
+A central risk of agentic development in computational science is equating a passing unit-test suite with scientific correctness.
+Because coding agents optimise iteratively against whatever automated signal is available in their execution loop, weak or narrow test suites invite subtle failure modes, including overfitting patches to fixture inputs, silently relaxing numerical tolerances, or bypassing edge cases that remain unexercised by existing tests.
+In research software, where the scientific oracle is often incomplete or approximate, such regressions can corrupt downstream analyses without triggering runtime exceptions \cite{Wilson2014c,Wilson2017a}.
+To counter this verification gap, we advocate elevating layered, domain-grounded verification from an optional best practice to the primary interface between human researchers and autonomous agents.
+First, test suites should move beyond snapshot assertions towards executable domain invariants (\eg conservation laws, symmetry relations, dimensional consistency, convergence-order checks, and metamorphic properties) that constrain valid implementations across parameterised inputs rather than single examples.
+Second, critical computational pipelines and reporting tools benefit from independent differential verification, in which a clean-room checker or reference implementation validates outputs without sharing internal assumptions or code paths with the generator.
+Third, automated checks should explicitly distinguish structural compliance (\eg schema validity or syntactic conformance) from scientific and methodological conformance (\eg protocol invariants, provenance completeness, and deterministic checksums over raw artefacts), running inside reproducible, containerised environments \cite{Wilson2017a,turing_way_2022}.
+Designing these verification oracles demands deep domain literacy and systems judgement, reinforcing the strategic importance of professional RSE competencies even as routine code synthesis becomes increasingly automated \cite{goth_foundational_competencies_2025}.
+
+\subsection{Reproducibility Governance and Provenance for Agent-Assisted Software}
+\label{subsec:reproducibility-governance}
+Sustainable adoption of coding agents also requires extending community governance and reproducibility standards to capture how agent-assisted software is produced and audited.
+The FAIR Principles for Research Software (FAIR4RS) establish that research software should be findable, accessible, interoperable, and reusable, with clear provenance and persistent metadata \cite{FAIR4RS}.
+Yet agentic workflows introduce a distinct provenance layer---comprising model identifiers, tool permissions, automated iteration histories, and verification runs---that is neither deterministic across external model updates nor automatically preserved in standard version-control commits.
+If a research result depends on code generated or refactored by a proprietary, rapidly deprecated model endpoint, future reviewers cannot reproduce the generation trajectory itself; they must instead be able to inspect and independently re-verify the resulting software artefacts \cite{FAIR4RS,turing_way_2022}.
+Rather than advocating blanket prohibitions that researchers will bypass, we recommend pragmatic governance practices that align with open science norms:
+\begin{itemize}
+  \item \textbf{Explicit accountability and sign-off gates:} Every agent-generated pull request or analysis script merged into a research repository should remain bound to a named human maintainer who reviews domain semantics, numerical behaviour, and licensing obligations (\ie separating automated patch synthesis from scientific endorsement).
+  \item \textbf{Machine-readable verification artefacts:} Repositories should archive pinned execution environments, test datasets, and automated verification logs alongside source code so third parties can re-execute acceptance checks independently of the AI tools originally used to author the code.
+  \item \textbf{Transparent provenance disclosure:} Projects and journals should converge on lightweight, standardised conventions for disclosing substantial AI and agentic assistance in repository metadata and manuscripts without penalising honest reporting.
+  \item \textbf{Recognition of verification stewardship:} Academic institutions, funders, and hiring committees must recognise specification design, test engineering, and independent software auditing as core scholarly contributions \cite{Anzt2021,goth_foundational_competencies_2025}, ensuring that the proliferation of AI-generated code strengthens rather than erodes research software sustainability.
+\end{itemize}
+By anchoring autonomous coding agents to rigorous automated verification and transparent provenance governance, the RSE community can harness productivity gains while safeguarding the epistemic reliability and long-term reusability of research software.
+
+
 \section{Conclusions}
 \label{sec:conclusions}
 
