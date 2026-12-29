@@ -19,3 +19,13 @@ authors:
     affiliations:
       - name: de-RSE e.V.---Society for Research Software in Germany
         ror: https://ror.org/007qpef44
+
+  - author: "Junhao Chen"
+    firstName: Junhao
+    lastName: Chen
+    initials: JC
+    affiliations:
+      - name: SIGS, Tsinghua University
+        ror: https://ror.org/01vceef04
+    email: junhao-c24@mails.tsinghua.edu.cn
+    tier: 1
